@@ -221,7 +221,8 @@ open class HttpRequestHandler {
             urlSession.invalidateAndCancel()
 
             if let error = error {
-                call.reject(error.localizedDescription, (error as NSError).domain, error, nil)
+                let errorDataObject = ["nativeCode":(error as NSError).code]
+                call.reject(error.localizedDescription, (error as NSError).domain, error, errorDataObject)
                 return
             }
 
